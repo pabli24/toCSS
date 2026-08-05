@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 	<meta charset="UTF-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -15,26 +16,36 @@
 	<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="{{ '/style.css' | url }}">
 	<link rel="manifest" href="{{ '/manifest.json' | url }}" />
+	<script type="speculationrules">
+  {
+    "prerender": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }],
+    "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }]
+  }
+</script>
+
 </head>
+
 <body>
-<div class="titlebar"></div>
-<main class="center">
-	<div>
-		<section>
-			<img src="{{ '/img/logo.svg' | url }}" width="250" style="width: 250px;" draggable="false">
-			<ul>
-				<li><a href="{{ '/stylus' | url }}">Stylus</a></li>
-				<li><a href="{{ '/less' | url }}">Less</a></li>
-				<li><a href="{{ '/scss' | url }}">Scss</a></li>
-				<li><a href="{{ '/sass' | url }}">Sass</a></li>
-			</ul>
-		</section>
-		<h1>to CSS Compiler</h1>
-		<footer>
-			<a href="https://github.com/pabli24/toCSS" title="See Project on GitHub">See project on <img src="{{ '/img/github-fill.svg' | url }}"/></a>
-		</footer>
-	</div>
-</main>
+	<div class="titlebar"></div>
+	<main class="center">
+		<div>
+			<section>
+				<img src="{{ '/img/logo.svg' | url }}" width="250" draggable="false">
+				<ul>
+					<li><a href="{{ '/stylus' | url }}">Stylus</a></li>
+					<li><a href="{{ '/less' | url }}">Less</a></li>
+					<li><a href="{{ '/scss' | url }}">Scss</a></li>
+					<li><a href="{{ '/sass' | url }}">Sass</a></li>
+				</ul>
+			</section>
+			<h1>to CSS Compiler</h1>
+			<footer>
+				<a href="https://github.com/pabli24/toCSS" title="See Project on GitHub">See project on <img
+						src="{{ '/img/github-fill.svg' | url }}" /></a>
+			</footer>
+		</div>
+	</main>
 
 </body>
+
 </html>
