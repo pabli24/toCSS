@@ -1,13 +1,13 @@
 ---
 title: Sass to CSS Compiler
 layout: 'base.njk'
-preprocessor: ''
+preprocessor: '/js/sass.js'
 name: 'Sass'
 version: 'Dart Sass'
 docs: 'https://sass-lang.com/documentation/'
 ---
 
-{% extends 'editor.njk' %} 
+{% extends 'editor.njk' %}
 {% block content %}
 @use "sass:color"
 @mixin box-shadow($x: 0, $y: 0, $blur: 1px, $alpha: 1)

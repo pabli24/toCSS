@@ -1,8 +1,7 @@
 'use strict';
-/*global LZString, StylusRenderer, less, usercssMeta, documentPictureInPicture*/
+/*global LZString, StylusRenderer, less, sass, usercssMeta, documentPictureInPicture*/
 
 import ace from 'ace-builds/src-min-noconflict/ace.js';
-// import 'ace-builds/esm-resolver';
 
 import 'ace-builds/src-min-noconflict/ext-language_tools.js';
 import 'ace-builds/src-min-noconflict/ext-settings_menu.js';
@@ -24,60 +23,11 @@ import 'ace-builds/src-min-noconflict/keybinding-sublime.js';
 import 'ace-builds/src-min-noconflict/keybinding-vim.js';
 import 'ace-builds/src-min-noconflict/keybinding-vscode.js';
 
-import 'ace-builds/src-min-noconflict/theme-ambiance.js';
-import 'ace-builds/src-min-noconflict/theme-chaos.js';
-import 'ace-builds/src-min-noconflict/theme-chrome.js';
-import 'ace-builds/src-min-noconflict/theme-cloud_editor_dark.js';
-import 'ace-builds/src-min-noconflict/theme-cloud_editor.js';
-import 'ace-builds/src-min-noconflict/theme-cloud9_day.js';
-import 'ace-builds/src-min-noconflict/theme-cloud9_night.js';
-import 'ace-builds/src-min-noconflict/theme-cloud9_night_low_color.js';
-import 'ace-builds/src-min-noconflict/theme-clouds.js';
-import 'ace-builds/src-min-noconflict/theme-clouds_midnight.js';
-import 'ace-builds/src-min-noconflict/theme-cobalt.js';
-import 'ace-builds/src-min-noconflict/theme-crimson_editor.js';
-import 'ace-builds/src-min-noconflict/theme-dawn.js';
-import 'ace-builds/src-min-noconflict/theme-dracula.js';
-import 'ace-builds/src-min-noconflict/theme-dreamweaver.js';
-import 'ace-builds/src-min-noconflict/theme-eclipse.js';
-import 'ace-builds/src-min-noconflict/theme-github.js';
-import 'ace-builds/src-min-noconflict/theme-github_light_default.js';
-import 'ace-builds/src-min-noconflict/theme-github_dark.js';
-import 'ace-builds/src-min-noconflict/theme-gob.js';
-import 'ace-builds/src-min-noconflict/theme-gruvbox.js';
-import 'ace-builds/src-min-noconflict/theme-gruvbox_dark_hard.js';
-import 'ace-builds/src-min-noconflict/theme-gruvbox_light_hard.js';
-import 'ace-builds/src-min-noconflict/theme-idle_fingers.js';
-import 'ace-builds/src-min-noconflict/theme-iplastic.js';
-import 'ace-builds/src-min-noconflict/theme-katzenmilch.js';
-import 'ace-builds/src-min-noconflict/theme-kr_theme.js';
-import 'ace-builds/src-min-noconflict/theme-kuroir.js';
-import 'ace-builds/src-min-noconflict/theme-merbivore.js';
-import 'ace-builds/src-min-noconflict/theme-merbivore_soft.js';
-import 'ace-builds/src-min-noconflict/theme-mono_industrial.js';
-import 'ace-builds/src-min-noconflict/theme-monokai.js';
-import 'ace-builds/src-min-noconflict/theme-nord_dark.js';
-import 'ace-builds/src-min-noconflict/theme-one_dark.js';
-import 'ace-builds/src-min-noconflict/theme-pastel_on_dark.js';
-import 'ace-builds/src-min-noconflict/theme-solarized_dark.js';
-import 'ace-builds/src-min-noconflict/theme-solarized_light.js';
-import 'ace-builds/src-min-noconflict/theme-sqlserver.js';
-import 'ace-builds/src-min-noconflict/theme-terminal.js';
-import 'ace-builds/src-min-noconflict/theme-textmate.js';
-import 'ace-builds/src-min-noconflict/theme-tomorrow.js';
-import 'ace-builds/src-min-noconflict/theme-tomorrow_night.js';
-import 'ace-builds/src-min-noconflict/theme-tomorrow_night_blue.js';
 import 'ace-builds/src-min-noconflict/theme-tomorrow_night_bright.js';
-import 'ace-builds/src-min-noconflict/theme-tomorrow_night_eighties.js';
-import 'ace-builds/src-min-noconflict/theme-twilight.js';
-import 'ace-builds/src-min-noconflict/theme-vibrant_ink.js';
-import 'ace-builds/src-min-noconflict/theme-xcode.js';
 
 import './ext-statusbar2.js';
 
-import * as sass from 'sass';
-
-let aceEditorSetting = {
+const aceEditorSetting = {
 	theme: 'ace/theme/tomorrow_night_bright',
 	mode: 'ace/mode/css',
 	fontSize: 16,
@@ -100,8 +50,8 @@ let aceEditorSetting = {
 	useWorker: true
 };
 
-let editor = ace.edit('input-editor', aceEditorSetting);
-let editor2 = ace.edit('output-editor', aceEditorSetting);
+const editor = ace.edit('input-editor', aceEditorSetting);
+const editor2 = ace.edit('output-editor', aceEditorSetting);
 editor2.setOptions({
 	readOnly: true
 });
@@ -113,8 +63,8 @@ if (localStorage.getItem('options')) {
 ace.require('ace/ext/settings_menu').init(editor);
 editor.commands.addCommands([{
 	name: 'showSettingsMenu',
-	bindKey: {win: 'Ctrl-q', mac: 'Ctrl-q'},
-	exec: function(a) {
+	bindKey: { win: 'Ctrl-q', mac: 'Ctrl-q' },
+	exec: function (a) {
 		a.showSettingsMenu();
 		customOptions();
 	},
@@ -124,8 +74,8 @@ editor.commands.addCommands([{
 ace.require('ace/ext/settings_menu').init(editor2);
 editor2.commands.addCommands([{
 	name: 'showSettingsMenu',
-	bindKey: {win: 'Ctrl-q', mac: 'Ctrl-q'},
-	exec: function(editor2) {
+	bindKey: { win: 'Ctrl-q', mac: 'Ctrl-q' },
+	exec: function (editor2) {
 		editor2.showSettingsMenu();
 		customOptions();
 	},
@@ -146,19 +96,19 @@ settings2.onclick = () => {
 	customOptions();
 };
 
-let inputStatusbar = document.getElementById('input-statusbar');
-let outputStatusbar = document.getElementById('output-statusbar');
-let statusBar = ace.require('ace/ext/statusbar2').StatusBar;
+const inputStatusbar = document.getElementById('input-statusbar');
+const outputStatusbar = document.getElementById('output-statusbar');
+const statusBar = ace.require('ace/ext/statusbar2').StatusBar;
 
 new statusBar(editor, inputStatusbar);
 new statusBar(editor2, outputStatusbar);
 
-let url = new URL(location);
-let params = url.searchParams;
-let paramCode = params.get('code');
+const url = new URL(location);
+const params = url.searchParams;
+const paramCode = params.get('code');
 let paramC = params.get('c');
 
-let preprocessor = document.getElementById('container').getAttribute('preprocessor');
+const preprocessor = document.getElementById('container').getAttribute('preprocessor');
 
 if (paramCode !== null) {
 	editor.session.setValue(paramCode);
@@ -191,7 +141,7 @@ function editorMode(mode) {
 if (preprocessor === 'stylus') {
 	editorMode('ace/mode/stylus');
 
-	let update = () => {
+	const update = () => {
 		new StylusRenderer(editor.getValue()).render((err, code) => {
 			if (err) {
 				editor2.session.setValue(String(err));
@@ -210,13 +160,13 @@ else if (preprocessor === 'less') {
 	editorMode('ace/mode/less');
 	lessVersion();
 
-	let update = () => {
+	const update = () => {
 		less.render(editor.getValue()).then((code) => {
 			editor2.session.setValue(code.css);
 		},
-		(err) => {
-			editor2.session.setValue(String(err));
-		});
+			(err) => {
+				editor2.session.setValue(String(err));
+			});
 		localStorage.setItem('codeLess', editor.getValue());
 	};
 
@@ -228,10 +178,10 @@ else if (preprocessor === 'scss') {
 	editorMode('ace/mode/scss');
 	sassVersion();
 
-	let update = () => {
-		let code = editor.getValue();
+	const update = () => {
+		const code = editor.getValue();
 		try {
-			let scss = sass.compileString(code, {syntax: 'scss'});
+			const scss = sass.compileString(code, { syntax: 'scss' });
 			editor2.session.setValue(scss.css);
 		} catch (err) {
 			editor2.session.setValue(String(err));
@@ -247,10 +197,10 @@ else if (preprocessor === 'sass') {
 	sassVersion();
 	editorMode('ace/mode/sass');
 
-	let update = () => {
-		let code = editor.getValue();
+	const update = () => {
+		const code = editor.getValue();
 		try {
-			let sassCode = sass.compileString(code, {syntax: 'indented'});
+			const sassCode = sass.compileString(code, { syntax: 'indented' });
 			editor2.session.setValue(sassCode.css);
 		} catch (err) {
 			editor2.session.setValue(String(err));
@@ -266,11 +216,11 @@ else if (preprocessor === 'usercss') {
 	editorMode('ace/mode/less');
 	editor2.session.setMode('ace/mode/json5');
 
-	let update = () => {
-		let code = editor.getValue();
+	const update = () => {
+		const code = editor.getValue();
 		try {
-			let metadata = usercssMeta.parse(code);
-			let jsonUserCss = JSON.stringify(metadata, null, '\t');
+			const metadata = usercssMeta.parse(code);
+			const jsonUserCss = JSON.stringify(metadata, null, '\t');
 			editor2.session.setValue(jsonUserCss);
 		} catch (err) {
 			editor2.session.setValue(String(err));
@@ -292,17 +242,17 @@ function deleteSearchParamsOnChange() {
 
 function lessVersion() {
 	const version = less.version.join('.');
-	document.getElementById('version').innerText += ' v' +  version;
+	document.getElementById('version').innerText += ' v' + version;
 }
 
 function sassVersion() {
 	const version = sass.info.split('\t')[1];
-	document.getElementById('version').innerText += ' v' +  version;
+	document.getElementById('version').innerText += ' v' + version;
 }
 
 //* length
-let lengthStatusBar = document.getElementById('length');
-let lengthStatusBar2 = document.getElementById('length2');
+const lengthStatusBar = document.getElementById('length');
+const lengthStatusBar2 = document.getElementById('length2');
 
 function codeLength(e) {
 	e = new TextEncoder().encode(e.getValue()).length;
@@ -319,10 +269,10 @@ editor.session.on('change', () => updateLengthStatusBar());
 editor2.session.on('change', () => updateLengthStatusBar());
 
 //* share
-let shareBtn = document.getElementById('share');
+const shareBtn = document.getElementById('share');
 
 shareBtn.onclick = () => {
-	let decodeurl = LZString.compressToEncodedURIComponent(editor.getValue());
+	const decodeurl = LZString.compressToEncodedURIComponent(editor.getValue());
 	url.searchParams.set('c', decodeurl);
 	history.pushState({}, '', url);
 	navigator.clipboard.writeText(url);
@@ -331,16 +281,16 @@ shareBtn.onclick = () => {
 //* save
 const downloadToFile = (content, filename, contentType) => {
 	const a = document.createElement('a');
-	const file = new Blob([content], {type: contentType});
-	a.href= URL.createObjectURL(file);
+	const file = new Blob([content], { type: contentType });
+	a.href = URL.createObjectURL(file);
 	a.download = filename;
 	a.click();
 	URL.revokeObjectURL(a.href);
 };
 
 let fileExtension;
-switch(preprocessor) {
-	case 'stylus': 
+switch (preprocessor) {
+	case 'stylus':
 		fileExtension = 'styl';
 		break;
 	case 'usercss':
@@ -350,22 +300,22 @@ switch(preprocessor) {
 		fileExtension = preprocessor;
 }
 
-let saveInput = () => downloadToFile(editor.getValue(), 'style.' + fileExtension, 'text/plain;charset=UTF-8');
+const saveInput = () => downloadToFile(editor.getValue(), 'style.' + fileExtension, 'text/plain;charset=UTF-8');
 document.getElementById('save').addEventListener('click', () => saveInput());
 
 editor.commands.addCommands([{
 	name: 'saveFile',
-	bindKey: {win: 'Ctrl-s', mac: 'Ctrl-s'},
+	bindKey: { win: 'Ctrl-s', mac: 'Ctrl-s' },
 	exec: () => saveInput(),
 	readOnly: true
 }]);
 
-let saveOutput = () => downloadToFile(editor2.getValue(), 'style.css', 'text/plain;charset=UTF-8');
+const saveOutput = () => downloadToFile(editor2.getValue(), 'style.css', 'text/plain;charset=UTF-8');
 document.getElementById('save2').addEventListener('click', () => saveOutput());
 
 editor2.commands.addCommands([{
 	name: 'saveFile',
-	bindKey: {win: 'Ctrl-s', mac: 'Ctrl-s'},
+	bindKey: { win: 'Ctrl-s', mac: 'Ctrl-s' },
 	exec: () => saveOutput(),
 	readOnly: true
 }]);
@@ -389,7 +339,7 @@ const fullscreenBtn = document.getElementById('fullscreen');
 fullscreenBtn.addEventListener('click', () => {
 	if (!document.fullscreenElement) {
 		const el = document.documentElement;
-		
+
 		if (el.requestFullscreen) {
 			el.requestFullscreen();
 		} else if (el.webkitRequestFullscreen) { // Safari
@@ -422,7 +372,7 @@ function initialiseResize() {
 }
 
 function startResizing(e) {
-	let size = (window.innerWidth - e.clientX ) / window.innerWidth * 100;
+	let size = (window.innerWidth - e.clientX) / window.innerWidth * 100;
 
 	if (size > 99.8) size = 100;
 	if (size < 0.2) size = 0;
@@ -456,8 +406,8 @@ resizeHandle.addEventListener('dblclick', () => {
 
 //* Save Settings
 function saveOptions() {
-	let options = editor.getOptions();
-	let options2 = editor2.getOptions();
+	const options = editor.getOptions();
+	const options2 = editor2.getOptions();
 
 	localStorage.setItem('options', JSON.stringify(options));
 	localStorage.setItem('options2', JSON.stringify(options2));
@@ -469,32 +419,35 @@ function resetOptions() {
 }
 
 function loadOptions() {
-	let rawOptions = localStorage.getItem('options');
-	let rawOptions2 = localStorage.getItem('options2');
+	const rawOptions = localStorage.getItem('options');
+	const rawOptions2 = localStorage.getItem('options2');
 
-	let options = JSON.parse(rawOptions);
-	let options2 = JSON.parse(rawOptions2);
+	const options = JSON.parse(rawOptions);
+	const options2 = JSON.parse(rawOptions2);
 
 	editor.setOptions(options);
 	editor2.setOptions(options2);
 }
 
 function customOptions() {
-	let settingsMode = document.querySelector('#controls > tr:first-child');
+	const settingsMode = document.querySelector('#controls > tr:first-child');
 	settingsMode.classList.add('hide');
 
-	let settingsMenu = document.getElementById('controls');
-	let settingsMenuBtns = document.querySelectorAll('#controls button');
+	const settingsTheme = document.querySelector('#controls > tr:nth-child(2)');
+	settingsTheme.classList.add('hide');
+
+	const settingsMenu = document.getElementById('controls');
+	const settingsMenuBtns = document.querySelectorAll('#controls button');
 
 	settingsMenu.addEventListener('change', saveOptions);
 	settingsMenuBtns.forEach((button) => {
 		button.addEventListener('click', saveOptions);
 	});
 
-	let button = document.createElement('button');
+	const button = document.createElement('button');
 
-	button.innerHTML = 'Default settings';
-	button.title = 'Restore default settings for input and output editors';
+	button.innerText = 'Reset to default settings';
+	button.title = 'Restore default settings for both editors';
 
 	button.addEventListener('click', () => {
 		resetOptions();
@@ -503,3 +456,5 @@ function customOptions() {
 
 	settingsMenu.appendChild(button);
 }
+
+document.getElementById('container').classList.remove("loading");
