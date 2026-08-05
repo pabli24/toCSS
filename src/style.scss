@@ -22,7 +22,6 @@ textarea, select {
 body {
 	margin: 0;
 	padding: 0;
-	height: 100vh;
 	height: 100dvh;
 	display: flex;
 	flex-direction: column;
@@ -172,7 +171,7 @@ header {
 @supports (-moz-appearance:none) {
 	@media (pointer: coarse), (max-width: 768px) {
 		body {
-			margin-bottom: 0.2px; 
+			margin-bottom: 0.2px;
 		}
 	}
 }
@@ -226,6 +225,12 @@ button {
 		left: 0;
 		top: 0;
 	}
+}
+.loading > * {
+	opacity: 0;
+}
+#container > * {
+	transition: opacity 0.2s;
 }
 #container {
 	display: flex;
