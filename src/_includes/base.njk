@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 	<meta charset="UTF-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -18,16 +19,24 @@
 	{% if preprocessor %}
 	<script src="{{ preprocessor | url }}"></script>
 	{% endif %}
-	
 
 	<script src="{{ '/js/lz-string.min.js' | url }}"></script>
 
 	<link rel="manifest" href="{{ '/manifest.json' | url }}" />
+	<script type="speculationrules">
+  {
+    "prerender": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }],
+    "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }]
+  }
+</script>
+
 </head>
+
 <body>
 
-{% include 'header.njk' %}
-{{ content | safe }}
+	{% include 'header.njk' %}
+	{{ content | safe }}
 
 </body>
+
 </html>
