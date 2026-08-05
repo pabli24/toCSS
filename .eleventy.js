@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-module.exports = function(eleventyConfig) {
+module.exports = function (eleventyConfig) {
 
 	eleventyConfig.setServerOptions({
 		// https://www.11ty.dev/docs/dev-server/#options
